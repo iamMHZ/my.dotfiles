@@ -1,6 +1,8 @@
 return {
   {
     "ThePrimeagen/refactoring.nvim",
+    -- Keep the legacy API compatible with Neovim 0.11 and these mappings.
+    commit = "74b608dfee827c2372250519d433cc21cb083407",
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -10,7 +12,9 @@ return {
       { "<leader>r", "", desc = "+refactor", mode = { "n", "v" } },
       {
         "<leader>rs",
-        pick,
+        function()
+          require("refactoring").select_refactor()
+        end,
         mode = "v",
         desc = "Refactor",
       },
