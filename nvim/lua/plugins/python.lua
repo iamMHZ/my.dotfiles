@@ -8,12 +8,25 @@ return {
     },
   },
 
-  -- Configure pylsp
+  -- Saved pylsp + Rope setup. Select it with vim.g.python_lsp = "pylsp".
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
         pylsp = {
+          enabled = vim.g.python_lsp == "pylsp",
+          before_init = function(_, config)
+            local root = config.root_dir
+            if not root then return end
+            -- A separate cache avoids old entries indexed from virtualenv folders.
+            local folder = ".ropeproject/nvim"
+            local template = vim.fn.stdpath("config") .. "/rope/config.py"
+            vim.fn.mkdir(root .. "/" .. folder, "p")
+            vim.fn.writefile(vim.fn.readfile(template), root .. "/" .. folder .. "/config.py")
+            config.settings.pylsp.rope = vim.tbl_deep_extend(
+              "force", config.settings.pylsp.rope or {}, { ropeFolder = folder }
+            )
+          end,
           settings = {
             pylsp = {
               configurationSources = { "pycodestyle" },
