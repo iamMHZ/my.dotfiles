@@ -1,0 +1,6 @@
+// High-contrast shortcut bar for a dark terminal.
+(
+    cmdbar_bg: Some("#1a1b26"),
+    command_fg: Some("#e6e9ff"),
+    disabled_fg: Some("#929bbd"),
+)
