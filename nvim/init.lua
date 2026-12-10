@@ -5,3 +5,5 @@ vim.o.encoding = "utf-8"
 vim.o.fileencoding = "utf-8"
 
 vim.cmd[[colorscheme tokyonight]]
+
+
