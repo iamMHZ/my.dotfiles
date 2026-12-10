@@ -13,3 +13,6 @@ end
 vim.opt.undodir = undo_dir
 vim.opt.undofile = true
 
+
+-- Preserve buffer and window options when restoring sessions.
+vim.opt.sessionoptions:append("localoptions")

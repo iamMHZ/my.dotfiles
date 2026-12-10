@@ -1,7 +1,8 @@
 return {
   -- Ensure tools are installed
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
+    lazy = false, -- Expose Mason tools before Treesitter health checks and updates.
     opts = {
       ensure_installed = { "python-lsp-server", "ruff" },
     },
@@ -42,15 +43,23 @@ return {
     },
   },
 
-  -- Formatter setup: darker + ruff
+  -- Use Conform's built-in Darker integration.
   {
     "stevearc/conform.nvim",
     opts = {
       formatters = {
         darker = {
-          command = "darker",
-          args = { "--stdout", "-" },
-          stdin = true,
+          command = function(self, ctx)
+            local paths = {
+              ".venv-core/bin/darker",
+              ".venv/bin/darker",
+              "venv/bin/darker",
+            }
+            if vim.env.VIRTUAL_ENV then
+              table.insert(paths, 1, vim.env.VIRTUAL_ENV .. "/bin/darker")
+            end
+            return require("conform.util").find_executable(paths, "darker")(self, ctx)
+          end,
         },
       },
       formatters_by_ft = {
