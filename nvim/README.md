@@ -1,3 +1,5 @@
+For the current configuration and our setup changes, read [Neovim customizations](README-customizations.md). The links below are the original bookmarks, not an installed-plugin inventory.
+
 
 ### First Things First
 + [neovim](https://github.com/neovim/neovim)
